@@ -1,5 +1,5 @@
 <template>
-  <div class="chatbot-container" v-if="userStore.isLoggedIn">
+  <div class="chatbot-container" v-if="shouldShowChatBot">
     <!-- 聊天按钮 - 独立定位 -->
     <el-button
       class="chat-button"
@@ -99,14 +99,20 @@
 </template>
 
 <script setup>
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { ChatDotRound, Service, User, Close } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
-import { useUserStore } from '../stores/user.js'
 import axios from 'axios'
 
-// 用户状态
-const userStore = useUserStore()
+// 路由信息
+const route = useRoute()
+
+// 判断是否显示客服按钮（除了登录和注册页面，其他页面都显示）
+const shouldShowChatBot = computed(() => {
+  const hiddenRoutes = ['/login', '/register']
+  return !hiddenRoutes.includes(route.path)
+})
 
 // 显示聊天窗口
 const showChat = ref(false)
