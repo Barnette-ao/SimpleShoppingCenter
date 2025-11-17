@@ -12,7 +12,7 @@
         ref="registerFormRef"
         :model="registerForm"
         :rules="registerRules"
-        label-width="100px"
+        label-width="6.25rem"
         size="large"
       >
         <el-form-item label="用户名" prop="username">

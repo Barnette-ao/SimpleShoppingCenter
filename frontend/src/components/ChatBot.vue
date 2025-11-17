@@ -1,5 +1,5 @@
 <template>
-  <div class="chatbot-container">
+  <div class="chatbot-container" v-if="userStore.isLoggedIn">
     <!-- 聊天按钮 - 独立定位 -->
     <el-button
       class="chat-button"
@@ -102,7 +102,11 @@
 import { ref, nextTick } from 'vue'
 import { ChatDotRound, Service, User, Close } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
+import { useUserStore } from '../stores/user.js'
 import axios from 'axios'
+
+// 用户状态
+const userStore = useUserStore()
 
 // 显示聊天窗口
 const showChat = ref(false)

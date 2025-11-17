@@ -12,7 +12,7 @@
         ref="loginFormRef"
         :model="loginForm"
         :rules="loginRules"
-        label-width="80px"
+        label-width="5rem"
         size="large"
       >
         <el-form-item label="邮箱" prop="email">
@@ -173,21 +173,6 @@ const goToRegister = () => {
 }
 
 @media screen and (max-width: 768px) {
-  .login-container {
-    padding: 15px;
-    min-height: calc(100vh - 60px);
-  }
   
-  .login-card {
-    max-width: 100%;
-  }
-  
-  .card-header h2 {
-    font-size: 24px !important;
-  }
-  
-  :deep(.el-form-item__label) {
-    width: 60px !important;
-  }
 }
 </style>
