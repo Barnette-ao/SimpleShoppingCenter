@@ -22,7 +22,7 @@
       <span style="margin-left: 8px;">购物车</span>
     </el-menu-item>
     
-    <div style="flex: 1"></div>
+    <div class="navbar-spacer"></div>
     
     <!-- 已登录状态 -->
     <template v-if="userStore.isLoggedIn">
@@ -114,6 +114,60 @@ onMounted(() => {
 .navbar {
   display: flex;
   align-items: center;
+
+  padding: 0  1rem;
+}
+
+.navbar-spacer {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 确保菜单项正确排列 */
+.navbar :deep(.el-menu) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.navbar :deep(.el-menu-item):last-child,
+.navbar :deep(.el-sub-menu):last-child {
+  margin-left: auto;
+}
+
+/* 增大图标尺寸 */
+.navbar :deep(.el-icon) {
+  font-size: 1.25rem; /* 20px */
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* 增大文字尺寸 */
+.navbar :deep(.el-menu-item) span {
+  font-size: 1rem; /* 16px */
+  margin-left: 0.5rem; /* 8px */
+}
+
+.navbar :deep(.el-sub-menu__title) span {
+  font-size: 1rem; /* 16px */
+  margin-left: 0.5rem; /* 8px */
+}
+
+/* 调整菜单项padding */
+.navbar :deep(.el-menu-item) {
+  padding: 0 1.25rem; /* 20px */
+  height: 60px; /* 固定60px */
+  line-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.navbar :deep(.el-sub-menu__title) {
+  padding: 0 1.25rem; /* 20px */
+  height: 60px; /* 固定60px */
+  line-height: 60px;
+  display: flex;
+  align-items: center;
 }
 
 .cart-badge {
@@ -133,4 +187,8 @@ onMounted(() => {
 :deep(.el-sub-menu__title:hover) {
   background-color: rgba(255, 255, 255, 0.1) !important;
 }
+
+/* 移动端下拉菜单样式由全局 responsive-rem.css 统一管理 */
+
+/* 移动端样式由全局 responsive-rem.css 统一管理 */
 </style>

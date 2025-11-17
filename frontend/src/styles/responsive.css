@@ -1,0 +1,514 @@
+/* 移动端响应式样式 - 使用rem/vw单位 */
+
+/* 容器最大宽度 */
+.container {
+  max-width: 75rem; /* 1200px */
+  margin: 0 auto;
+  padding: 0 1.25rem; /* 20px */
+}
+
+/* 平板设备 (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+  .el-main {
+    padding: 0.9375rem !important; /* 15px */
+  }
+  
+  /* 首页Banner */
+  .banner {
+    height: 18.75rem !important; /* 300px */
+  }
+  
+  .banner-content h2 {
+    font-size: 2.25rem !important; /* 36px */
+  }
+  
+  .banner-content p {
+    font-size: 1.125rem !important; /* 18px */
+  }
+  
+  /* 商品卡片 */
+  .product-card {
+    margin-bottom: 0.9375rem !important; /* 15px */
+  }
+}
+
+/* 移动设备 (最大宽度 768px) */
+@media screen and (max-width: 768px) {
+  /* 全局样式 */
+  .el-main {
+    padding: 0.625rem !important; /* 10px */
+  }
+  
+  /* 导航栏优化 - 只显示图标 */
+  .navbar .el-menu-item span:not(.el-badge__content) {
+    display: none !important;
+  }
+  
+  .navbar .el-menu-item {
+    padding: 0 0.5rem !important; /* 8px */
+    min-width: auto !important;
+  }
+  
+  .navbar .el-sub-menu {
+    padding: 0 !important;
+  }
+  
+  .navbar .el-sub-menu .el-sub-menu__title {
+    padding: 0 0.5rem !important; /* 8px */
+  }
+  
+  .navbar .el-sub-menu .el-sub-menu__title span {
+    display: none !important;
+  }
+  
+  /* 首页Banner */
+  .banner {
+    height: 250px !important;
+    margin-bottom: 20px !important;
+  }
+  
+  .banner-content h2 {
+    font-size: 28px !important;
+    margin-bottom: 15px !important;
+  }
+  
+  .banner-content p {
+    font-size: 16px !important;
+    margin-bottom: 20px !important;
+  }
+  
+  /* 分类区域 */
+  .category-section {
+    margin-bottom: 30px !important;
+    padding: 0 10px !important;
+  }
+  
+  .section-title {
+    font-size: 22px !important;
+    margin-bottom: 20px !important;
+  }
+  
+  .category-content {
+    padding: 20px !important;
+  }
+  
+  .category-content h3 {
+    font-size: 16px !important;
+  }
+  
+  /* 精选商品区域 */
+  .featured-section {
+    padding: 0 10px !important;
+  }
+  
+  .product-card {
+    margin-bottom: 15px !important;
+  }
+  
+  .product-image {
+    height: 180px !important;
+  }
+  
+  .product-info {
+    padding: 10px !important;
+  }
+  
+  .product-name {
+    font-size: 14px !important;
+  }
+  
+  .product-desc {
+    font-size: 12px !important;
+  }
+  
+  .product-price {
+    font-size: 18px !important;
+  }
+  
+  .product-footer .el-button {
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+  }
+  
+  /* 商品列表 */
+  .product-list {
+    padding: 10px !important;
+  }
+  
+  .filter-card {
+    margin-bottom: 15px !important;
+  }
+  
+  .filter-card .el-row {
+    gap: 10px !important;
+  }
+  
+  .filter-card .el-col {
+    margin-bottom: 10px !important;
+  }
+  
+  /* 商品详情 */
+  .product-detail {
+    padding: 10px !important;
+  }
+  
+  .product-detail .el-card {
+    padding: 10px !important;
+  }
+  
+  .image-container {
+    height: 250px !important;
+  }
+  
+  .product-title {
+    font-size: 20px !important;
+  }
+  
+  .price-value {
+    font-size: 24px !important;
+  }
+  
+  .action-buttons {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  
+  .action-buttons .el-button {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  
+  /* 购物车 */
+  .cart-container {
+    padding: 10px !important;
+  }
+  
+  .cart-item {
+    flex-wrap: wrap !important;
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+  
+  .item-image {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  .item-info {
+    flex: 1 !important;
+    min-width: 120px !important;
+  }
+  
+  .item-name {
+    font-size: 14px !important;
+  }
+  
+  .item-quantity {
+    width: 100% !important;
+  }
+  
+  .item-subtotal {
+    width: 100% !important;
+    text-align: right !important;
+  }
+  
+  .cart-footer {
+    flex-direction: column !important;
+    gap: 15px !important;
+  }
+  
+  .footer-left,
+  .footer-right {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+  
+  /* 订单页面 */
+  .orders-container {
+    padding: 10px !important;
+  }
+  
+  .order-card {
+    padding: 12px !important;
+    margin-bottom: 15px !important;
+  }
+  
+  .order-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  
+  .order-number {
+    font-size: 14px !important;
+  }
+  
+  .product-image {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 150px !important;
+  }
+  
+  .product-info h4 {
+    font-size: 14px !important;
+  }
+  
+  .order-footer {
+    flex-direction: column !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+  }
+  
+  .order-actions {
+    width: 100% !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  
+  .order-actions .el-button {
+    width: 100% !important;
+  }
+  
+  /* 登录注册表单 */
+  .login-container,
+  .register-container {
+    padding: 15px !important;
+    min-height: calc(100vh - 60px) !important;
+  }
+  
+  .login-card,
+  .register-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  
+  .card-header h2 {
+    font-size: 22px !important;
+  }
+  
+  .el-form-item__label {
+    width: 70px !important;
+    font-size: 14px !important;
+  }
+  
+  /* 按钮组 */
+  .button-group {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  
+  .button-group .el-button {
+    width: 100% !important;
+  }
+  
+  /* 分页器 */
+  .el-pagination {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+  
+  .el-pagination .el-pager {
+    flex-wrap: wrap !important;
+  }
+  
+  /* AI客服按钮 */
+  .chat-button {
+    width: 50px !important;
+    height: 50px !important;
+    bottom: 15px !important;
+    right: 15px !important;
+  }
+  
+  /* 聊天窗口 */
+  .chat-window {
+    width: 100% !important;
+    height: 100% !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    border-radius: 0 !important;
+  }
+  
+  .chat-header {
+    padding: 12px 15px !important;
+  }
+  
+  .chat-messages {
+    height: calc(100vh - 180px) !important;
+  }
+  
+  /* Element Plus组件优化 */
+  .el-card {
+    margin-bottom: 15px !important;
+  }
+  
+  .el-card__body {
+    padding: 15px !important;
+  }
+  
+  .el-dialog {
+    width: 90% !important;
+    margin: 0 auto !important;
+  }
+  
+  .el-message-box {
+    width: 90% !important;
+    max-width: 90% !important;
+  }
+  
+  /* 表格响应式 */
+  .el-table {
+    font-size: 12px !important;
+  }
+  
+  .el-table th,
+  .el-table td {
+    padding: 8px 5px !important;
+  }
+  
+  /* 输入框 */
+  .el-input__inner {
+    font-size: 14px !important;
+  }
+  
+  /* 按钮 */
+  .el-button {
+    font-size: 14px !important;
+    padding: 8px 15px !important;
+    height: auto !important;
+    min-height: 32px !important;
+  }
+  
+  .el-button--large {
+    padding: 10px 20px !important;
+    font-size: 14px !important;
+    height: auto !important;
+    min-height: 36px !important;
+  }
+  
+  .el-button--small {
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    height: auto !important;
+    min-height: 28px !important;
+  }
+  
+  /* 轮播图 */
+  .el-carousel {
+    height: 250px !important;
+  }
+  
+  .el-carousel__item {
+    height: 250px !important;
+  }
+  
+  /* 标签页 */
+  .el-tabs__item {
+    padding: 0 15px !important;
+    font-size: 14px !important;
+  }
+  
+  /* 表单 */
+  .el-form-item {
+    margin-bottom: 18px !important;
+  }
+  
+  .el-form-item__label {
+    font-size: 14px !important;
+  }
+}
+
+/* 小屏幕移动设备 (最大宽度 480px) */
+@media screen and (max-width: 480px) {
+  /* Banner */
+  .banner {
+    height: 200px !important;
+  }
+  
+  .banner-content h2 {
+    font-size: 22px !important;
+  }
+  
+  .banner-content p {
+    font-size: 14px !important;
+  }
+  
+  .banner-content .el-button {
+    font-size: 14px !important;
+    padding: 10px 20px !important;
+  }
+  
+  /* 分类卡片 */
+  .category-content {
+    padding: 15px !important;
+  }
+  
+  .category-content .el-icon {
+    font-size: 30px !important;
+  }
+  
+  /* 商品卡片 */
+  .product-image {
+    height: 150px !important;
+  }
+  
+  .product-name {
+    font-size: 14px !important;
+  }
+  
+  .product-price {
+    font-size: 16px !important;
+  }
+  
+  /* 表单 */
+  .el-form-item__label {
+    font-size: 14px !important;
+  }
+  
+  .el-input__inner {
+    font-size: 14px !important;
+  }
+  
+  /* 按钮 */
+  .el-button {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+  }
+  
+  .el-button--large {
+    font-size: 13px !important;
+    padding: 8px 16px !important;
+  }
+  
+  .el-button--small {
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+  }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  /* 增大可点击区域 */
+  .el-button {
+    min-height: 44px;
+  }
+  
+  .el-menu-item {
+    min-height: 44px;
+  }
+  
+  /* 移除hover效果 */
+  .product-card:hover {
+    transform: none !important;
+  }
+  
+  .category-card:hover {
+    transform: none !important;
+  }
+  
+  /* 点击反馈 */
+  .product-card:active,
+  .category-card:active {
+    opacity: 0.8;
+  }
+}

@@ -89,6 +89,15 @@
               >
                 取消订单
               </el-button>
+              <el-button
+                v-if="order.status === 'cancelled' || order.status === 'completed'"
+                type="danger"
+                size="small"
+                text
+                @click="handleDelete(order)"
+              >
+                删除订单
+              </el-button>
             </div>
           </div>
         </el-card>
@@ -125,7 +134,7 @@ const orders = ref([
         name: 'iPhone 14',
         price: '5999.00',
         quantity: 1,
-        image: 'https://via.placeholder.com/80x80'
+        image: '/images/products/product1.svg'
       }
     ]
   },
@@ -140,14 +149,14 @@ const orders = ref([
         name: 'Nike运动鞋',
         price: '599.00',
         quantity: 1,
-        image: 'https://via.placeholder.com/80x80'
+        image: '/images/products/product3.svg'
       },
       {
         id: 4,
         name: 'Adidas T恤',
         price: '199.00',
         quantity: 1,
-        image: 'https://via.placeholder.com/80x80'
+        image: '/images/products/product4.svg'
       }
     ]
   },
@@ -162,7 +171,7 @@ const orders = ref([
         name: 'MacBook Pro',
         price: '12999.00',
         quantity: 1,
-        image: 'https://via.placeholder.com/80x80'
+        image: '/images/products/product2.svg'
       }
     ]
   },
@@ -177,7 +186,7 @@ const orders = ref([
         name: '小米电视',
         price: '2999.00',
         quantity: 1,
-        image: 'https://via.placeholder.com/80x80'
+        image: '/images/products/product5.svg'
       }
     ]
   }
@@ -264,6 +273,26 @@ const handleCancel = async (order) => {
   }
 }
 
+// 删除订单
+const handleDelete = async (order) => {
+  try {
+    await ElMessageBox.confirm('确定要删除这个订单吗？删除后无法恢复。', '删除订单', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+    
+    // 从订单列表中删除
+    const index = orders.value.findIndex(o => o.id === order.id)
+    if (index > -1) {
+      orders.value.splice(index, 1)
+      ElMessage.success('订单已删除')
+    }
+  } catch (error) {
+    // 用户取消
+  }
+}
+
 // 去商品列表
 const goToProducts = () => {
   router.push('/products')
@@ -277,41 +306,41 @@ onMounted(() => {
 
 <style scoped>
 .orders-container {
-  padding: 20px;
-  max-width: 1200px;
+  padding: 1.25rem; /* 20px */
+  max-width: 75rem; /* 1200px */
   margin: 0 auto;
 }
 
 .orders-card {
-  min-height: 400px;
+  min-height: 25rem; /* 400px */
 }
 
 .orders-header h2 {
   margin: 0;
-  font-size: 24px;
+  font-size: 1.5rem; /* 24px */
 }
 
 .orders-list {
-  margin-top: 20px;
+  margin-top: 1.25rem; /* 20px */
 }
 
 .order-item {
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem; /* 20px */
 }
 
 .order-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 15px;
+  padding-bottom: 0.9375rem; /* 15px */
   border-bottom: 1px solid #eee;
-  margin-bottom: 15px;
+  margin-bottom: 0.9375rem; /* 15px */
 }
 
 .order-info {
   display: flex;
-  gap: 20px;
-  font-size: 14px;
+  gap: 1.25rem; /* 20px */
+  font-size: 0.875rem; /* 14px */
 }
 
 .order-id {
@@ -324,21 +353,21 @@ onMounted(() => {
 }
 
 .order-products {
-  margin-bottom: 15px;
+  margin-bottom: 0.9375rem; /* 15px */
 }
 
 .order-product {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 10px 0;
+  gap: 0.9375rem; /* 15px */
+  padding: 0.625rem 0; /* 10px */
 }
 
 .product-image {
-  width: 80px;
-  height: 80px;
+  width: 7.5rem; /* 120px */
+  height: 7.5rem; /* 120px */
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 0.5rem; /* 8px */
 }
 
 .product-info {
@@ -346,38 +375,42 @@ onMounted(() => {
 }
 
 .product-info h4 {
-  margin: 0 0 8px 0;
-  font-size: 16px;
+  margin: 0 0 0.5rem 0; /* 8px */
+  font-size: 1rem; /* 16px */
   font-weight: normal;
 }
 
 .product-price {
   margin: 0;
   color: #999;
-  font-size: 14px;
+  font-size: 0.875rem; /* 14px */
 }
 
 .order-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 15px;
+  padding-top: 0.9375rem; /* 15px */
   border-top: 1px solid #eee;
 }
 
 .order-total {
-  font-size: 16px;
+  font-size: 1rem; /* 16px */
 }
 
 .total-price {
   color: #ff4d4f;
-  font-size: 20px;
+  font-size: 1.25rem; /* 20px */
   font-weight: bold;
-  margin-left: 10px;
+  margin-left: 0.625rem; /* 10px */
 }
 
 .order-actions {
   display: flex;
-  gap: 10px;
+  gap: 0.625rem; /* 10px */
+  flex-wrap: wrap; /* 允许换行 */
+  align-items: center; /* 垂直居中对齐 */
 }
+
+/* 移动端样式由全局 responsive-rem.css 统一管理 */
 </style>

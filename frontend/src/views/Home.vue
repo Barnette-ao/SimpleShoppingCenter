@@ -17,7 +17,7 @@
     <div class="category-section">
       <h2 class="section-title">商品分类</h2>
       <el-row :gutter="20">
-        <el-col :span="8" v-for="category in categories" :key="category.name">
+        <el-col :xs="24" :sm="12" :md="8" v-for="category in categories" :key="category.name" class="category-col">
           <el-card class="category-card" @click="goToCategory(category.name)">
             <div class="category-content">
               <el-icon :size="40" color="#409eff">
@@ -35,7 +35,7 @@
     <div class="featured-section">
       <h2 class="section-title">精选商品</h2>
       <el-row :gutter="20" v-loading="loading">
-        <el-col :span="6" v-for="product in featuredProducts" :key="product.id">
+        <el-col :xs="12" :sm="8" :md="6" v-for="product in featuredProducts" :key="product.id" class="product-col">
           <el-card :body-style="{ padding: '0px' }" class="product-card" @click="goToDetail(product.id)">
             <img :src="product.image" class="product-image" />
             <div class="product-info">
@@ -163,7 +163,7 @@ onMounted(() => {
 }
 
 .banner-content {
-  height: 100%;
+  height: 80%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -195,6 +195,10 @@ onMounted(() => {
   color: #333;
 }
 
+.category-col{
+   margin-bottom: 10px;     
+}
+
 .category-card {
   cursor: pointer;
   transition: all 0.3s;
@@ -219,7 +223,7 @@ onMounted(() => {
 .category-content p {
   margin: 0;
   color: #999;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /* 精选商品区域 */
@@ -261,7 +265,7 @@ onMounted(() => {
 }
 
 .product-desc {
-  font-size: 12px;
+  font-size: 15px;
   color: #999;
   margin: 0 0 12px 0;
   overflow: hidden;
@@ -275,6 +279,10 @@ onMounted(() => {
   align-items: center;
 }
 
+.product-col{
+    margin-bottom: 20px
+}
+
 .product-price {
   font-size: 20px;
   color: #ff4d4f;
@@ -285,4 +293,6 @@ onMounted(() => {
   text-align: center;
   margin-top: 40px;
 }
+
+/* 移动端样式由全局 responsive-rem.css 统一管理 */
 </style>

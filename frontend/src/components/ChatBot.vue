@@ -1,8 +1,7 @@
 <template>
   <div class="chatbot-container">
-    <!-- 聊天按钮 -->
+    <!-- 聊天按钮 - 独立定位 -->
     <el-button
-      v-if="!showChat"
       class="chat-button"
       type="primary"
       circle
@@ -12,7 +11,7 @@
       <el-icon :size="24"><ChatDotRound /></el-icon>
     </el-button>
 
-    <!-- 聊天窗口 -->
+    <!-- 聊天窗口 - 独立定位 -->
     <el-card v-if="showChat" class="chat-window" shadow="always">
       <!-- 头部 -->
       <template #header>
@@ -27,70 +26,74 @@
         </div>
       </template>
 
-      <!-- 消息列表 -->
-      <div class="message-list" ref="messageListRef">
-        <div
-          v-for="(msg, index) in messages"
-          :key="index"
-          :class="['message-item', msg.role]"
-        >
-          <div class="message-avatar">
-            <el-icon v-if="msg.role === 'assistant'" color="#409eff">
-              <Service />
-            </el-icon>
-            <el-icon v-else color="#67c23a">
-              <User />
-            </el-icon>
+      <div class="chatBox">
+        <!-- 消息列表 -->
+        <div class="message-list" ref="messageListRef">
+          <div
+            v-for="(msg, index) in messages"
+            :key="index"
+            :class="['message-item', msg.role]"
+          >
+            <div class="message-avatar">
+              <el-icon v-if="msg.role === 'assistant'" color="#409eff">
+                <Service />
+              </el-icon>
+              <el-icon v-else color="#67c23a">
+                <User />
+              </el-icon>
+            </div>
+            <div class="message-content">
+              <div class="message-text">{{ msg.content }}</div>
+              <div class="message-time">{{ msg.time }}</div>
+            </div>
           </div>
-          <div class="message-content">
-            <div class="message-text">{{ msg.content }}</div>
-            <div class="message-time">{{ msg.time }}</div>
+          
+          <!-- 加载中 -->
+          <div v-if="loading" class="message-item assistant">
+            <div class="message-avatar">
+              <el-icon color="#409eff"><Service /></el-icon>
+            </div>
+            <div class="message-content">
+              <div class="message-text typing">正在思考中...</div>
+            </div>
           </div>
         </div>
-        
-        <!-- 加载中 -->
-        <div v-if="loading" class="message-item assistant">
-          <div class="message-avatar">
-            <el-icon color="#409eff"><Service /></el-icon>
-          </div>
-          <div class="message-content">
-            <div class="message-text typing">正在思考中...</div>
-          </div>
+
+        <!-- 快捷问题 -->
+        <div v-if="messages.length === 1" class="quick-questions">
+          <el-tag
+            v-for="(q, index) in quickQuestions"
+            :key="index"
+            class="quick-tag"
+            @click="sendQuickQuestion(q)"
+          >
+            {{ q }}
+          </el-tag>
+        </div>
+
+        <!-- 输入框 -->
+        <div class="chat-input">
+          <el-input
+            v-model="inputMessage"
+            placeholder="请输入您的问题..."
+            @keyup.enter="sendMessage"
+            :disabled="loading"
+          >
+            <template #append>
+              <el-button
+                type="primary"
+                @click="sendMessage"
+                :loading="loading"
+                :disabled="!inputMessage.trim()"
+              >
+                发送
+              </el-button>
+            </template>
+          </el-input>
         </div>
       </div>
 
-      <!-- 快捷问题 -->
-      <div v-if="messages.length === 1" class="quick-questions">
-        <el-tag
-          v-for="(q, index) in quickQuestions"
-          :key="index"
-          class="quick-tag"
-          @click="sendQuickQuestion(q)"
-        >
-          {{ q }}
-        </el-tag>
-      </div>
-
-      <!-- 输入框 -->
-      <div class="chat-input">
-        <el-input
-          v-model="inputMessage"
-          placeholder="请输入您的问题..."
-          @keyup.enter="sendMessage"
-          :disabled="loading"
-        >
-          <template #append>
-            <el-button
-              type="primary"
-              @click="sendMessage"
-              :loading="loading"
-              :disabled="!inputMessage.trim()"
-            >
-              发送
-            </el-button>
-          </template>
-        </el-input>
-      </div>
+      
     </el-card>
   </div>
 </template>
@@ -221,49 +224,63 @@ const getPresetReply = (question) => {
 <style scoped>
 .chatbot-container {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
   z-index: 1000;
 }
 
 .chat-button {
-  width: 60px;
-  height: 60px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: fixed;
+  bottom: 1.875rem; /* 30px */
+  right: 1.875rem; /* 30px */
+  width: 3.75rem; /* 60px */
+  height: 3.75rem; /* 60px */
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+  z-index: 1001;
 }
 
 .chat-window {
-  width: 380px;
-  height: 600px;
+  position: fixed;
+  bottom: 6.25rem; /* 100px */
+  right: 1.875rem; /* 30px */
+  width: 23.75rem; /* 380px */
+  height: 30rem; /* 480px */
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.2);
 }
 
 .chat-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  height: 1.25rem /*20px*/;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem; /* 8px */
   font-weight: bold;
 }
 
+.chatBox{
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  position: relative;
+}
+
 .message-list {
-  height: 400px;
+  height: 17.5rem; /*280px*/;
   overflow-y: auto;
-  padding: 15px;
+  padding: 0.9375rem; /* 15px */
   background-color: #f5f7fa;
 }
 
 .message-item {
   display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
+  gap: 0.625rem; /* 10px */
+  margin-bottom: 0.9375rem; /* 15px */
 }
 
 .message-item.user {
@@ -272,14 +289,14 @@ const getPresetReply = (question) => {
 
 .message-avatar {
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem; /* 36px */
+  height: 2.25rem; /* 36px */
   border-radius: 50%;
   background-color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
 }
 
 .message-content {
@@ -293,10 +310,10 @@ const getPresetReply = (question) => {
 }
 
 .message-text {
-  padding: 10px 15px;
-  border-radius: 8px;
+  padding: 0.625rem 0.9375rem; /* 10px 15px */
+  border-radius: 0.5rem; /* 8px */
   background-color: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.1);
   word-wrap: break-word;
 }
 
@@ -311,16 +328,17 @@ const getPresetReply = (question) => {
 }
 
 .message-time {
-  font-size: 12px;
+  font-size: 0.75rem; /* 12px */
   color: #999;
-  margin-top: 5px;
+  margin-top: 0.3125rem; /* 5px */
 }
 
 .quick-questions {
-  padding: 10px 15px;
+  padding: 0.5rem 0.9375rem; /* 8px 15px */
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem; /* 8px */
+  flex: 0 0 auto;
 }
 
 .quick-tag {
@@ -329,12 +347,13 @@ const getPresetReply = (question) => {
 }
 
 .quick-tag:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-0.125rem); /* -2px */
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.15);
 }
 
 .chat-input {
-  padding: 15px;
+  flex: 0 0 auto;
+  padding: 0.625rem 0.9375rem; /* 10px 15px */
   background-color: #fff;
   border-top: 1px solid #eee;
 }
@@ -343,6 +362,22 @@ const getPresetReply = (question) => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  height: calc(100% - 60px);
+  height: calc(100% - 3.75rem); /* 60px */
+  overflow: hidden;
 }
+
+.message-list {
+  flex-shrink: 0;
+}
+
+.quick-questions {
+  flex-shrink: 0;
+}
+
+.chat-input {
+  margin-top: auto;
+}
+
+
+/* 响应式样式由全局 responsive-rem.css 统一管理 */
 </style>

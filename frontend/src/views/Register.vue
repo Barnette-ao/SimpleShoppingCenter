@@ -210,4 +210,24 @@ const goToLogin = () => {
 .register-footer span {
   margin-right: 5px;
 }
+
+@media screen and (max-width: 768px) {
+  .register-container {
+    padding: 15px;
+    min-height: calc(100vh - 60px);
+  }
+  
+  .register-card {
+    max-width: 100%;
+  }
+  
+  .card-header h2 {
+    font-size: 24px !important;
+  }
+  
+  :deep(.el-form-item__label) {
+    width: 80px !important;
+    font-size: 14px !important;
+  }
+}
 </style>

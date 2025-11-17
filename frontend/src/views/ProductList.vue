@@ -2,8 +2,8 @@
   <div class="product-list">
     <!-- 搜索和筛选区域 -->
     <el-card class="filter-card">
-      <el-row :gutter="20">
-        <el-col :span="12">
+      <el-row :gutter="20" class="product-filters">
+        <el-col :xs="24" :sm="12">
           <el-input
             v-model="searchQuery"
             placeholder="搜索商品名称"
@@ -16,7 +16,7 @@
             </template>
           </el-input>
         </el-col>
-        <el-col :span="12">
+        <el-col :xs="24" :sm="12">
           <el-select
             v-model="selectedCategory"
             placeholder="选择分类"
@@ -37,8 +37,8 @@
     </el-card>
 
     <!-- 商品列表 -->
-    <el-row :gutter="20" v-loading="loading" style="margin-top: 20px; min-height: 400px;">
-      <el-col :span="6" v-for="product in products" :key="product.id" style="margin-bottom: 20px;">
+    <el-row :gutter="20" v-loading="loading" style="margin-top: 20px;">
+      <el-col :xs="12" :sm="8" :md="6" v-for="product in products" :key="product.id" style="margin-bottom: 20px;">
         <el-card :body-style="{ padding: '0px' }" class="product-card" @click="goToDetail(product.id)">
           <img :src="product.image" class="product-image" />
           <div class="product-info">
@@ -167,7 +167,6 @@ onMounted(() => {
 .product-card {
   cursor: pointer;
   transition: all 0.3s;
-  height: 100%;
 }
 
 .product-card:hover {
@@ -218,5 +217,88 @@ onMounted(() => {
 .product-stock {
   font-size: 12px;
   color: #999;
+}
+
+/* 移动端优化 */
+@media screen and (max-width: 768px) {
+  .product-list {
+    padding: 10px !important;
+  }
+  
+  .filter-card {
+    margin-bottom: 15px !important;
+  }
+  
+  .filter-card :deep(.el-card__body) {
+    padding: 15px !important;
+  }
+  
+  .filter-card .el-col {
+    margin-bottom: 10px !important;
+  }
+  
+  .filter-card .el-col:last-child {
+    margin-bottom: 0 !important;
+  }
+  
+  .filter-card .el-button {
+    height: auto !important;
+    min-height: 32px !important;
+  }
+  
+  .product-card {
+    margin-bottom: 15px !important;
+  }
+  
+  .product-image {
+    height: 150px !important;
+  }
+  
+  .product-info {
+    padding: 10px !important;
+  }
+  
+  .product-name {
+    font-size: 14px !important;
+  }
+  
+  .product-desc {
+    font-size: 12px !important;
+  }
+  
+  .product-price {
+    font-size: 16px !important;
+  }
+  
+  .product-stock {
+    font-size: 11px !important;
+  }
+  
+  .el-pagination {
+    margin-top: 15px !important;
+    padding: 10px 0 !important;
+  }
+  
+  .el-pagination :deep(.el-pagination__sizes) {
+    display: none !important;
+  }
+  
+  .el-pagination :deep(.el-pagination__jump) {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .product-image {
+    height: 120px !important;
+  }
+  
+  .product-name {
+    font-size: 13px !important;
+  }
+  
+  .product-price {
+    font-size: 14px !important;
+  }
 }
 </style>

@@ -1,0 +1,51 @@
+/* 基础样式 - 使用rem单位系统 */
+
+/* 设置根字体大小 */
+html {
+  /* PC端基准：16px */
+  font-size: 16px;
+}
+
+/* 平板设备 (769px - 1024px) */
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+/* 移动设备 (481px - 768px) */
+@media screen and (max-width: 768px) and (min-width: 481px) {
+  html {
+    font-size: 15px; /* 改为15px，让字体更舒适 */
+  }
+}
+
+/* 小屏手机 */
+@media screen and (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+/* 超小屏 */
+@media screen and (max-width: 375px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+/* 基础重置 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}

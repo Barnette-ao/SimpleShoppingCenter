@@ -175,13 +175,13 @@ onMounted(() => {
 
 <style scoped>
 .cart-container {
-  padding: 20px;
-  max-width: 1200px;
+  padding: 1.25rem; /* 20px */
+  max-width: 75rem; /* 1200px */
   margin: 0 auto;
 }
 
 .cart-card {
-  min-height: 400px;
+  min-height: 25rem; /* 400px */
 }
 
 .cart-header {
@@ -192,36 +192,36 @@ onMounted(() => {
 
 .cart-header h2 {
   margin: 0;
-  font-size: 24px;
+  font-size: 1.5rem; /* 24px */
 }
 
 .cart-count {
   color: #999;
-  font-size: 14px;
+  font-size: 0.875rem; /* 14px */
 }
 
 .select-all {
-  padding: 15px 0;
+  padding: 0.9375rem 0; /* 15px */
   border-bottom: 1px solid #eee;
 }
 
 .cart-items {
-  margin: 20px 0;
+  margin: 1.25rem 0; /* 20px */
 }
 
 .cart-item {
   display: flex;
   align-items: center;
-  padding: 20px 0;
+  padding: 1.25rem 0; /* 20px */
   border-bottom: 1px solid #eee;
-  gap: 20px;
+  gap: 1.25rem; /* 20px */
 }
 
 .item-image {
-  width: 100px;
-  height: 100px;
+  width: 6.25rem; /* 100px */
+  height: 6.25rem; /* 100px */
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 0.25rem; /* 4px */
 }
 
 .item-info {
@@ -230,8 +230,8 @@ onMounted(() => {
 }
 
 .item-name {
-  margin: 0 0 10px 0;
-  font-size: 16px;
+  margin: 0 0 0.625rem 0; /* 10px */
+  font-size: 1rem; /* 16px */
   font-weight: normal;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -240,68 +240,70 @@ onMounted(() => {
 
 .item-price {
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem; /* 16px */
   color: #ff4d4f;
   font-weight: bold;
 }
 
 .item-quantity {
-  width: 120px;
+  width: 7.5rem; /* 120px */
 }
 
 .item-subtotal {
-  width: 120px;
+  width: 7.5rem; /* 120px */
   text-align: right;
 }
 
 .subtotal-label {
-  font-size: 14px;
+  font-size: 0.875rem; /* 14px */
   color: #666;
 }
 
 .subtotal-price {
-  font-size: 18px;
+  font-size: 1.125rem; /* 18px */
   color: #ff4d4f;
   font-weight: bold;
-  margin-left: 5px;
+  margin-left: 0.3125rem; /* 5px */
 }
 
 .cart-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 0;
+  padding: 1.25rem 0; /* 20px */
   border-top: 2px solid #eee;
-  margin-top: 20px;
+  margin-top: 1.25rem; /* 20px */
 }
 
 .footer-left {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 1.25rem; /* 20px */
 }
 
 .footer-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 1.25rem; /* 20px */
 }
 
 .total-info {
   display: flex;
   align-items: center;
-  gap: 15px;
-  font-size: 14px;
+  gap: 0.9375rem; /* 15px */
+  font-size: 0.875rem; /* 14px */
 }
 
 .total-label {
-  font-size: 16px;
+  font-size: 1rem; /* 16px */
   color: #666;
 }
 
 .total-price {
-  font-size: 24px;
+  font-size: 1.5rem; /* 24px */
   color: #ff4d4f;
   font-weight: bold;
 }
+
+/* 移动端样式由全局 responsive-rem.css 统一管理 */
 </style>

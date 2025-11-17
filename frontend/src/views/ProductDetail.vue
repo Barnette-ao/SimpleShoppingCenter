@@ -1,16 +1,16 @@
 <template>
   <div class="product-detail" v-loading="loading">
     <el-card v-if="product">
-      <el-row :gutter="40">
+      <el-row :gutter="40" class="product-detail-container">
         <!-- 左侧：商品图片 -->
-        <el-col :span="10">
+        <el-col :xs="24" :sm="24" :md="10" class="product-image-section">
           <div class="image-container">
             <img :src="product.image" :alt="product.name" class="product-image" />
           </div>
         </el-col>
 
         <!-- 右侧：商品信息 -->
-        <el-col :span="14">
+        <el-col :xs="24" :sm="24" :md="14" class="product-info-section">
           <div class="product-info">
             <!-- 商品名称 -->
             <h1 class="product-title">{{ product.name }}</h1>
@@ -50,7 +50,7 @@
             </div>
             
             <!-- 操作按钮 -->
-            <div class="action-buttons">
+            <div class="action-buttons button-group">
               <el-button
                 type="primary"
                 size="large"
@@ -143,19 +143,19 @@ onMounted(() => {
 
 <style scoped>
 .product-detail {
-  padding: 20px;
-  max-width: 1200px;
+  padding: 1.25rem 1.25rem 0 1.25rem; /* 20px */
+  max-width: 75rem; /* 1200px */
   margin: 0 auto;
 }
 
 .image-container {
   width: 100%;
-  height: 400px;
+  height: 25rem; /* 400px */
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #f5f5f5;
-  border-radius: 8px;
+  border-radius: 0.5rem; /* 8px */
   overflow: hidden;
 }
 
@@ -166,21 +166,21 @@ onMounted(() => {
 }
 
 .product-info {
-  padding: 20px 0;
+  padding: 0;
 }
 
 .product-title {
-  font-size: 28px;
+  font-size: 1.75rem; /* 28px */
   font-weight: bold;
-  margin: 0 0 20px 0;
+  margin: 0 0 1rem 0; /* 16px */
   color: #333;
 }
 
 .product-description {
-  font-size: 14px;
+  font-size: 0.875rem; /* 14px */
   color: #666;
   line-height: 1.6;
-  margin-bottom: 30px;
+  margin-bottom: 1.5rem; /* 24px */
 }
 
 .price-section,
@@ -189,26 +189,27 @@ onMounted(() => {
 .quantity-section {
   display: flex;
   align-items: center;
-  margin-bottom: 20px;
-  font-size: 16px;
+  margin-bottom: 1rem; /* 16px */
+  font-size: 1rem; /* 16px */
 }
 
 .price-label,
 .stock-label,
 .category-label,
 .quantity-label {
-  width: 80px;
+  width: 5rem; /* 80px */
   color: #666;
+  flex-shrink: 0;
 }
 
 .price-value {
-  font-size: 32px;
+  font-size: 2rem; /* 32px */
   color: #ff4d4f;
   font-weight: bold;
 }
 
 .stock-value {
-  font-size: 16px;
+  font-size: 1rem; /* 16px */
 }
 
 .in-stock {
@@ -220,12 +221,14 @@ onMounted(() => {
 }
 
 .action-buttons {
-  margin-top: 40px;
+  margin-top: 1.5rem; /* 24px */
   display: flex;
-  gap: 15px;
+  gap: 0.75rem; /* 12px */
 }
 
 .action-buttons .el-button {
   flex: 1;
 }
+
+/* 移动端样式由全局 responsive-rem.css 统一管理 */
 </style>
