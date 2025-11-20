@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200">
+  <rect fill="#67c23a" width="300" height="200"/>
+  <text x="150" y="100" fill="white" text-anchor="middle" font-size="24" font-family="Arial">MacBook Pro</text>
+  <text x="150" y="130" fill="white" text-anchor="middle" font-size="16" font-family="Arial">¥12999</text>
+</svg>
